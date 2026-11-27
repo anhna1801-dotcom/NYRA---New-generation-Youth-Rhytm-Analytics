@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#F5EEE6" name="theme-color"/>
+<meta content="NYRA: Nền tảng phân tích caffeine, giấc ngủ và mức tập trung tự đánh giá ở học sinh THPT, gồm check-in hằng ngày và báo cáo khảo sát." name="description"/>
+<title lang="vi">
+   NYRA — Bảng điều khiển nghiên cứu khoa học
+  </title>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js">
+</script>
+<script defer="" src="script.js">
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a aria-label="NYRA trang chủ" class="brand" href="#page-dashboard" id="brandLink">
+     NYRA
+    </a>
+<nav aria-label="Điều hướng chính" class="nav">
+<button class="nav-link active" data-page="dashboard">
+<span class="nav-icon">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<rect height="9" rx="2" width="9" x="2" y="2">
+</rect>
+<rect height="9" rx="2" width="9" x="13" y="2">
+</rect>
+<rect height="9" rx="2" width="9" x="2" y="13">
+</rect>
+<rect height="9" rx="2" width="9" x="13" y="13">
+</rect>
+</svg>
+</span>
+      Bảng điều khiển
+     </button>
+<button class="nav-link" data-page="assessment">
+<span class="nav-icon">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="7" r="5">
+</circle>
+<path d="M2 22c0-6 4-9 10-9s10 3 10 9z">
+</path>
+</svg>
+</span>
+      Tự đánh giá sinh hoạt
+     </button>
+<button class="nav-link" data-page="report">
+<span class="nav-icon">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M4 2h11l5 5v15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm9 2v5h5">
+</path>
+<rect fill="#152036" height="2" width="10" x="7" y="12">
+</rect>
+<rect fill="#152036" height="2" width="10" x="7" y="16">
+</rect>
+</svg>
+</span>
+      Báo cáo nghiên cứu
+     </button>
+</nav>
+<div class="sidebar-spacer">
+</div>
+<div class="sidebar-bottom">
+<div class="status-dot">
+</div>
+<div>
+<strong>
+       NYRA · RESEARCH
+      </strong>
+<small>
+       Phân tích sinh hoạt học đường
+      </small>
+</div>
+</div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay">
+</div>
+<main class="main">
+<header class="topbar">
+<button aria-label="Mở menu" class="hamburger" id="hamburger">
+      ☰
+     </button>
+<div class="breadcrumb">
+      KHÔNG GIAN NGHIÊN CỨU
+      <span>
+       /
+      </span>
+<b id="breadcrumbPage">
+       TỔNG QUAN
+      </b>
+</div>
+
+</header>
+<section class="page active" id="page-dashboard">
+<div class="page-heading">
+<div>
+<div class="eyebrow">
+        TỔNG QUAN / 01
+       </div>
+<h1>
+        NYRA
+       </h1>
+<p>
+        Caffeine · Giấc ngủ · Tập trung
+       </p>
+</div>
+</div>
+<div class="notice">
+<span class="notice-icon">
+       ⓘ
+      </span>
+<div id="dataNotice">
+       Đang tải dữ liệu check-in…
+      </div>
+</div>
+<div class="kpi-grid">
+<div class="kpi">
+<div class="kpi-icon blue">
+<svg fill="currentColor" viewbox="0 0 64 64">
+<circle cx="25" cy="18" r="10">
+</circle>
+<circle cx="48" cy="21" r="8">
+</circle>
+<circle cx="8" cy="24" r="7">
+</circle>
+<path d="M9 49c0-12 8-19 19-19s20 7 20 19v7H9z">
+</path>
+<path d="M0 54V43c0-7 5-13 12-15 2 1 5 2 7 4-6 5-10 11-10 21v1zM51 54v-4c0-8-4-15-10-20 11-6 23 3 23 15v9z">
+</path>
+</svg>
+</div>
+<div class="kpi-info">
+<span>
+         Số ngày đã check-in
+        </span>
+<strong id="kpiN">
+         —
+        </strong>
+<small id="kpiNSub">
+         Bản ghi lưu trên thiết bị này
+        </small>
+</div>
+</div>
+<div class="kpi">
+<div class="kpi-icon blue">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" viewbox="0 0 64 64">
+<path d="M11 27h38v15a17 17 0 0 1-17 17h-4a17 17 0 0 1-17-17z" fill="currentColor" stroke="none">
+</path>
+<path d="M49 30h5a8 8 0 0 1 0 16h-5M18 16l4-8M32 15V5M45 15l-2-7M12 61h37">
+</path>
+</svg>
+</div>
+<div class="kpi-info">
+<span>
+         Sử dụng caffeine
+        </span>
+<strong id="kpiCaffeine">
+         —
+        </strong>
+<small id="kpiCaffeineSub">
+         Tỷ lệ ngày có dùng
+        </small>
+</div>
+</div>
+<div class="kpi">
+<div class="kpi-icon blue">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" viewbox="0 0 64 64">
+<path d="M10 10v44M10 43h48v11H10zM21 33a8 8 0 1 0 0-16 8 8 0 0 0 0 16M33 29h18a7 7 0 0 1 7 7v7H21V29z">
+</path>
+</svg>
+</div>
+<div class="kpi-info">
+<span>
+         Thời lượng ngủ trung bình
+        </span>
+<strong id="kpiSleep">
+         —
+        </strong>
+<small id="kpiSleepSub">
+         Trung bình các ngày đã ghi
+        </small>
+</div>
+</div>
+<div class="kpi">
+<div class="kpi-icon blue">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5" viewbox="0 0 64 64">
+<circle cx="30" cy="34" r="24">
+</circle>
+<circle cx="30" cy="34" r="14">
+</circle>
+<circle cx="30" cy="34" fill="currentColor" r="4">
+</circle>
+<path d="M32 32l24-24M45 7h13v13">
+</path>
+</svg>
+</div>
+<div class="kpi-info">
+<span>
+         Mức tập trung (trung vị)
+        </span>
+<strong id="kpiFocus">
+         —
+        </strong>
+<small id="kpiFocusSub">
+         Tự đánh giá / 5
+        </small>
+</div>
+</div>
+</div>
+<div class="chart-grid">
+<article class="panel panel-chart">
+<div class="panel-head">
+<div>
+<h2>
+          Tần suất sử dụng caffeine
+         </h2>
+<p>
+          Số ngày có và không dùng caffeine
+         </p>
+</div>
+</div>
+<div class="chart-box">
+<canvas id="caffeineChart">
+</canvas>
+</div>
+</article>
+<article class="panel panel-chart">
+<div class="panel-head">
+<div>
+<h2>
+          Phân bố thời lượng ngủ
+         </h2>
+<p>
+          Số ngày theo nhóm thời lượng ngủ
+         </p>
+</div>
+</div>
+<div class="chart-box">
+<canvas id="sleepChart">
+</canvas>
+</div>
+</article>
+<article class="panel panel-chart">
+<div class="panel-head">
+<div>
+<h2>
+          Phân bố mức tập trung
+         </h2>
+<p>
+          Số ngày theo mức tập trung 1–5
+         </p>
+</div>
+</div>
+<div class="chart-box">
+<canvas id="focusChart">
+</canvas>
+</div>
+</article>
+<article class="panel panel-chart">
+<div class="panel-head">
+<div>
+<h2>
+          Mức tập trung theo thời lượng ngủ
+         </h2>
+<p>
+          Trung vị mức tập trung theo nhóm giờ ngủ
+         </p>
+</div>
+</div>
+<div class="chart-box">
+<canvas id="focusSleepChart">
+</canvas>
+</div>
+</article>
+</div>
+</section>
+<section class="page" id="page-assessment">
+<div class="page-heading">
+<div>
+<div class="eyebrow">
+        CÔNG CỤ HỌC SINH / 02
+       </div>
+<h1>
+        Tự đánh giá sinh hoạt
+       </h1>
+</div>
+</div>
+<p class="assessment-lead">Chọn ngày và điền thông tin sinh hoạt của ngày đó. NYRA sẽ phân tích từng chỉ số, đối chiếu xu hướng cá nhân khi có đủ check-in và đề xuất các ưu tiên cho ngày tiếp theo. Đây là danh sách gợi ý, chưa phải thời biểu theo giờ. Mỗi lần lưu là một check-in dùng cho biểu đồ ở Bảng điều khiển; công cụ không chẩn đoán hoặc dự báo sức khỏe.</p>
+<div class="assessment-layout" id="assessmentLayout">
+<article class="panel input-panel" id="assessmentInputPanel">
+<div class="panel-head">
+<div>
+<h2>
+          Thông tin sinh hoạt
+         </h2>
+<p>
+          Dữ liệu chỉ xử lý trên thiết bị của bạn, không tự gửi vào bộ khảo sát.
+         </p>
+</div>
+</div>
+<form class="assessment-form" id="assessmentForm" novalidate="">
+<div class="field field-date">
+<label for="aDate">
+          Ngày được đánh giá
+         </label>
+<input id="aDate" required="" type="date" value=""/>
+<span class="field-hint">
+          Ngày bạn chọn là ngày được ghi nhận và đánh giá; gợi ý kế hoạch sẽ dành cho ngày tiếp theo.
+         </span>
+<p class="date-note" id="dateNote" aria-live="polite"></p>
+</div>
+<div class="field">
+<label for="aCaffeine">
+          Tổng caffeine ước tính trong ngày này (mg)
+         </label>
+<input id="aCaffeine" inputmode="numeric" max="1200" min="0" placeholder="Nhập số mg (0–1200)" required="" step="1" type="number" value=""/>
+<span class="field-hint">
+          Nhập tổng lượng caffeine đã dùng trong ngày (mg). Nhập 0 nếu không dùng. Nếu không biết hàm lượng, hãy kiểm tra nhãn sản phẩm; không nhập 0 thay cho giá trị chưa biết.
+         </span>
+</div>
+<div class="field" id="timeField">
+<label for="aTimeH">
+          Giờ sử dụng caffeine gần nhất trong ngày
+         </label>
+<div class="time">
+<select aria-label="Giờ" id="aTimeH"></select>
+<span class="sep">:</span>
+<select aria-label="Phút" id="aTimeM"></select>
+</div>
+<span class="field-hint">
+          Chỉ cần chọn khi bạn có dùng caffeine.
+         </span>
+</div>
+<div class="field">
+<label for="aSleep">
+          Thời lượng ngủ đêm trước ngày này (giờ)
+         </label>
+<input id="aSleep" max="24" min="0" required="" step="0.5" type="number" value=""/>
+</div>
+<div class="field">
+<label for="aQuality">
+          Chất lượng giấc ngủ (1–5)
+         </label>
+<select id="aQuality" required="">
+<option disabled="" selected="" value="">Chọn chất lượng giấc ngủ</option>
+<option value="1">
+           1 — Rất kém
+          </option>
+<option value="2">
+           2 — Kém
+          </option>
+<option value="3">
+           3 — Bình thường
+          </option>
+<option value="4">
+           4 — Tốt
+          </option>
+<option value="5">
+           5 — Rất tốt
+          </option>
+</select>
+</div>
+<div class="field">
+<label for="aFocus">
+          Mức tập trung tự đánh giá (1–5)
+         </label>
+<select id="aFocus" required="">
+<option disabled="" selected="" value="">Chọn mức tập trung</option>
+<option value="1">
+           1 — Rất kém
+          </option>
+<option value="2">
+           2 — Kém
+          </option>
+<option value="3">
+           3 — Bình thường
+          </option>
+<option value="4">
+           4 — Tốt
+          </option>
+<option value="5">
+           5 — Rất tốt
+          </option>
+</select>
+</div>
+<button class="btn btn-primary btn-full" type="submit">
+         Lưu và xem đánh giá →
+        </button>
+</form>
+</article>
+<article class="panel result-panel" hidden="" id="assessmentOutputPanel">
+<div class="panel-head">
+<div>
+<h2>
+          Tóm tắt cá nhân
+         </h2>
+<p id="resultDateLabel">
+          Đánh giá theo các quy tắc điều kiện
+         </p>
+</div>
+<span class="result-tag">
+         THEO QUY TẮC
+        </span>
+</div>
+<div class="empty-result" id="assessmentResult">
+<div class="result-placeholder">
+         ◎
+        </div>
+<h3>
+         Sẵn sàng đánh giá
+        </h3>
+<p>
+         Điền thông tin bên trái để nhận phản hồi theo quy tắc sinh hoạt, không phải dự báo y khoa.
+        </p>
+</div>
+<div class="day-plan" id="dayPlan"></div>
+<div aria-live="polite" class="caffeine-guidance" id="caffeineGuidance"></div>
+<button class="btn btn-primary" id="editAssessmentBtn" type="button">← Chỉnh sửa câu trả lời</button>
+<div class="method-note">
+        Thông tin tham khảo dành cho lứa tuổi THPT. Thanh thiếu niên 13–18 tuổi thường được khuyến nghị ngủ 8–10 giờ/đêm. Không sử dụng phản hồi này để chẩn đoán, đánh giá năng lực hay khuyến khích tiêu thụ caffeine. <a href="https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Caffeine_and_Children-131.aspx" rel="noopener noreferrer" target="_blank">Nguồn hướng dẫn về caffeine: AACAP (2026)</a>.
+       </div>
+</article>
+</div>
+<div class="personal-grid" id="personalArea"></div>
+</section>
+<section class="page" id="page-report">
+<div class="page-heading">
+<div>
+<div class="eyebrow">
+        TÀI LIỆU / 03
+       </div>
+<h1>
+        Báo cáo nghiên cứu
+       </h1>
+</div>
+</div>
+<div class="report-paper" id="reportPaper">
+<div class="report-kicker">NYRA • BÁO CÁO TỔNG HỢP KẾT QUẢ NGHIÊN CỨU</div>
+<h1>MỐI LIÊN HỆ GIỮA THÓI QUEN SỬ DỤNG CAFFEINE, GIẤC NGỦ VÀ MỨC ĐỘ TẬP TRUNG TỰ ĐÁNH GIÁ Ở HỌC SINH TRUNG HỌC PHỔ THÔNG</h1>
+<div class="report-meta"><span id="reportOrigin"></span><span id="reportDate"></span></div>
+<p class="report-source">Nguồn dữ liệu: Khảo sát thói quen sử dụng caffeine, giấc ngủ và khả năng tập trung của học sinh THPT trên địa bàn tỉnh Gia Lai (theo mô tả đề tài; nguồn tệp thực tế cần được kiểm chứng).</p>
+<p class="report-warning" id="reportWarning"></p>
+<section><h2>1. TỔNG QUAN NGHIÊN CỨU</h2>
+<h3>1.1. Mục tiêu nghiên cứu</h3><p>Nghiên cứu được thực hiện nhằm tìm hiểu thực trạng sử dụng các loại đồ uống có chứa caffeine, đặc điểm giấc ngủ và mức độ tập trung do học sinh THPT tự đánh giá. Trên cơ sở dữ liệu khảo sát, đề tài hướng đến việc nhận diện những xu hướng và mối liên hệ có thể tồn tại giữa các yếu tố trên.</p><p>Bên cạnh khảo sát và phân tích dữ liệu, nhóm xây dựng hệ thống hỗ trợ xử lý thông tin, trực quan hóa kết quả và cung cấp các phản hồi về thói quen sinh hoạt dựa trên quy tắc tham khảo.</p>
+<h3>1.2. Đối tượng và phạm vi nghiên cứu</h3><ul><li>Đối tượng: Học sinh THPT trên địa bàn tỉnh Gia Lai (theo phạm vi đề tài).</li><li>Nội dung: Caffeine, thời lượng và đặc điểm giấc ngủ, mức tập trung tự đánh giá.</li><li>Thu thập: Bảng hỏi trực tuyến; dữ liệu nhập vào website bằng CSV.</li><li>Xử lý: Thống kê mô tả, phân bố và đối chiếu mối liên hệ.</li></ul></section>
+<section><h2>2. DỮ LIỆU VÀ PHƯƠNG PHÁP NGHIÊN CỨU</h2>
+<h3>2.1. Nguồn và quy mô dữ liệu</h3><p id="reportDataSource"></p>
+<h3>2.2. Các nhóm biến nghiên cứu</h3><p>Ba nhóm chính gồm: (1) caffeine — tình trạng và tần suất sử dụng; (2) giấc ngủ — thời lượng và chất lượng tự đánh giá; (3) mức tập trung tự đánh giá theo thang 1–5. Các biến như loại đồ uống, thời điểm sử dụng, giờ đi ngủ và hoạt động thể chất chỉ được phân tích nếu tệp dữ liệu có trường phù hợp và hệ thống nhận diện được.</p>
+<h3>2.3. Phương pháp xử lý và phân tích dữ liệu</h3><p>Hệ thống tính thống kê mô tả trên các giá trị hợp lệ; dữ liệu thiếu không được tự điền. Các khoảng thời lượng ngủ được quy đổi thành giá trị đại diện chỉ để ước tính trung bình:</p>
+<div class="report-table-wrap"><table class="report-table"><thead><tr><th>Khoảng thời lượng</th><th>Giá trị đại diện</th></tr></thead><tbody><tr><td>Dưới 4 giờ</td><td>3,5 giờ</td></tr><tr><td>4–6 giờ</td><td>5 giờ</td></tr><tr><td>6–8 giờ</td><td>7 giờ</td></tr><tr><td>Trên 8 giờ</td><td>9 giờ</td></tr></tbody></table></div><p>So sánh trung bình giữa các nhóm là phép đối chiếu mô tả, không phải kiểm định ý nghĩa thống kê và không cho phép suy luận nhân quả.</p></section>
+<section><h2>3. KẾT QUẢ PHÂN TÍCH DỮ LIỆU</h2>
+<h3>3.1. Tổng quan bộ dữ liệu</h3><div id="reportOverview"></div><p class="report-note">Phiếu hợp lệ là phiếu chọn “Kém” ở cột W (cột 23) của CSV. Tất cả thống kê trong báo cáo chỉ sử dụng các phiếu này; giá trị thiếu của từng biến vẫn được loại riêng khỏi mẫu số tương ứng. Dữ liệu mô phỏng không có cột W, chỉ dùng để minh họa.</p>
+<h3>3.2. Thực trạng sử dụng caffeine</h3><div id="reportCaffeine"></div><p id="reportCaffeineText"></p>
+<h3>3.3. Thực trạng giấc ngủ</h3><div id="reportSleep"></div><p id="reportSleepText"></p>
+<h3>3.4. Mức độ tập trung tự đánh giá</h3><div id="reportFocus"></div><p>Mức tập trung 1–5 là thang tự đánh giá chủ quan, không thay thế phép đo chú ý khách quan.</p>
+<h3>3.5. Phân tích mối liên hệ giữa caffeine, giấc ngủ và mức độ tập trung</h3>
+<h4>a. Mối liên hệ giữa việc sử dụng caffeine và thời lượng ngủ</h4><div id="reportRelationCS"></div><p id="reportRelationCSText"></p>
+<h4>b. Mối liên hệ giữa thời lượng ngủ và mức độ tập trung</h4><div id="reportRelationSF"></div><p id="reportRelationSFText"></p>
+<h4>c. Mối liên hệ giữa caffeine và mức độ tập trung</h4><div id="reportRelationCF"></div><p id="reportRelationCFText"></p>
+<h4>d. Phân tích tổng hợp ba yếu tố</h4><div id="reportRelationAll"></div><p id="reportRelationAllText"></p>
+</section>
+<section><h2>4. THẢO LUẬN</h2><p>Các thống kê cung cấp bức tranh về thói quen caffeine, giấc ngủ và tập trung trong phạm vi mẫu khảo sát được nhập. Khi đối chiếu đồng thời ba nhóm biến, những khác biệt được quan sát có thể chịu ảnh hưởng bởi chất lượng ngủ, áp lực học tập, sử dụng thiết bị điện tử, tình trạng sức khỏe và các yếu tố chưa được đo. Đây là phân tích mô tả, không đủ cơ sở để kết luận chiều tác động hoặc nhân quả.</p></section>
+<section><h2>5. GIỚI HẠN NGHIÊN CỨU</h2><ol><li>Sai số do người tham gia tự khai báo và nhớ lại thông tin.</li><li>Thời lượng ngủ theo khoảng chỉ cho phép trung bình ước tính.</li><li>Tần suất caffeine không thay thế lượng caffeine (mg); hàm lượng còn phụ thuộc loại đồ uống và khẩu phần.</li><li>Mẫu tự nguyện chưa bảo đảm đại diện cho toàn bộ học sinh THPT tỉnh Gia Lai.</li><li>Thang tập trung 1–5 là cảm nhận chủ quan, không phải bài kiểm tra chú ý chuẩn hóa.</li><li>Khảo sát cắt ngang không xác lập quan hệ nhân quả hoặc khả năng dự báo từng cá nhân.</li><li>Các trường không được nhận diện trong tệp CSV không thể đưa vào phân tích.</li></ol></section>
+<section><h2>6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN</h2><h3>6.1. Kết luận</h3><p id="reportConclusion"></p><h3>6.2. Hướng phát triển</h3><ul><li>Mở rộng quy mô và đa dạng hóa mẫu khảo sát.</li><li>Ghi nhận loại đồ uống, khẩu phần và hàm lượng caffeine ước tính.</li><li>Thu nhật ký nhiều ngày để xem biến động theo thời gian.</li><li>Bổ sung phép đo chú ý khách quan và phương pháp thống kê phù hợp.</li><li>Cải thiện trực quan hóa, phản hồi và kiểm tra chất lượng dữ liệu.</li></ul></section>
+<div class="report-footer">LƯU Ý VỀ TÍNH KHOA HỌC: Kết quả được tính từ tập dữ liệu đang dùng. Mục không đủ thông tin hiển thị “Chưa xác định”. Không sử dụng dữ liệu mô phỏng làm bằng chứng thực nghiệm. Phản hồi sinh hoạt không phải chẩn đoán y khoa.</div>
+</div>
+</section>
+<footer class="app-footer">
+     © 2026 NYRA · Nghiên cứu khoa học
+     <span>
+      Bảng điều khiển khoa học · Xử lý cục bộ · Không chẩn đoán bằng trí tuệ nhân tạo
+     </span>
+</footer>
+</main>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status">
+</div>
+</body>
+</html>
